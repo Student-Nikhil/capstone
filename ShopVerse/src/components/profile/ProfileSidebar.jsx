@@ -8,6 +8,11 @@ import {
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
+
+import { logout } from "../../redux/slices/authSlice";
 
 const menuItems = [
   {
@@ -38,6 +43,15 @@ const menuItems = [
 ];
 
 const ProfileSidebar = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    dispatch(logout());
+    toast.success("Logged out successfully");
+    navigate("/login", { replace: true });
+  };
+
   return (
     <aside
       className="
@@ -91,6 +105,8 @@ const ProfileSidebar = () => {
         })}
 
         <button
+          type="button"
+          onClick={handleLogout}
           className="
             mt-6
             flex
